@@ -274,6 +274,40 @@ html {
 }
 </style>
 
+
+<style id="mobile-navigation-no-overlap-2026-12-10">
+@media (max-width:650px) {
+  .top-nav {
+    display:grid !important;
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+    gap:8px !important;
+    width:100% !important;
+    max-width:100% !important;
+    box-sizing:border-box;
+  }
+  .top-nav a,
+  .top-nav a:nth-child(1),
+  .top-nav a:nth-child(2),
+  .top-nav a:nth-child(3) {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-sizing:border-box;
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    height:auto !important;
+    min-height:42px;
+    padding:5px 4px;
+    flex:initial !important;
+    text-align:center;
+    line-height:1.25;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+}
+</style>
+
 </head>
 <body>
 <main id="top">
@@ -282,7 +316,7 @@ html {
   <a href="item-book-2.html">アイテム図鑑２</a>
   <a class="active" aria-current="page" href="treasure-locations.html">ダンジョン・フロア別宝箱</a>
 </nav>
-<header class="title-row"><h1>ダンジョン・フロア別宝箱一覧</h1><p class="subtitle">ゲーム内のダンジョン名・フロア名に対応した宝箱16枠を一覧表示</p></header>
+<header class="title-row"><h1>ダンジョン・フロア別宝箱一覧</h1></header>
 <nav class="dungeon-index" id="dungeon-index" aria-label="ダンジョン・フロア別目次"><div class="dungeon-index-row"><a class="dungeon-index-name" href="#dungeon-01">クレイディアの洞窟</a><div class="dungeon-floor-links"><a class="floor-index-link" href="#floor-01-01">１Ｆ</a><a class="floor-index-link" href="#floor-01-02">Ｂ１Ｆ</a><a class="floor-index-link" href="#floor-01-03">Ｂ２Ｆ</a></div></div><div class="dungeon-index-row"><a class="dungeon-index-name" href="#dungeon-02">マウレアの森</a><div class="dungeon-floor-links"><a class="floor-index-link" href="#floor-02-01">北西</a><a class="floor-index-link" href="#floor-02-02">北東</a><a class="floor-index-link" href="#floor-02-03">南西</a><a class="floor-index-link" href="#floor-02-04">南東</a></div></div><div class="dungeon-index-row"><a class="dungeon-index-name" href="#dungeon-03">鏡の沼地</a><div class="dungeon-floor-links"><a class="floor-index-link" href="#floor-03-01">表</a><a class="floor-index-link" href="#floor-03-02">裏</a></div></div><div class="dungeon-index-row"><a class="dungeon-index-name" href="#dungeon-04">光の庭</a><div class="dungeon-floor-links"><a class="floor-index-link" href="#floor-04-01">１Ｆ</a><a class="floor-index-link" href="#floor-04-02">２Ｆ</a><a class="floor-index-link" href="#floor-04-03">３Ｆ</a></div></div><div class="dungeon-index-row"><a class="dungeon-index-name" href="#dungeon-05">ウェーン廃墟</a><div class="dungeon-floor-links"><a class="floor-index-link" href="#floor-05-01">市街地　南</a><a class="floor-index-link" href="#floor-05-02">市街地　北</a><a class="floor-index-link" href="#floor-05-03">宮殿跡</a></div></div><div class="dungeon-index-row"><a class="dungeon-index-name" href="#dungeon-06">シェーベ遺跡</a><div class="dungeon-floor-links"><a class="floor-index-link" href="#floor-06-01">１Ｆ　南側</a><a class="floor-index-link" href="#floor-06-02">１Ｆ　北側</a><a class="floor-index-link" href="#floor-06-03">Ｂ１Ｆ</a></div></div><div class="dungeon-index-row"><a class="dungeon-index-name" href="#dungeon-07">ニベーヌ湖底神殿</a><div class="dungeon-floor-links"><a class="floor-index-link" href="#floor-07-01">１Ｆ</a><a class="floor-index-link" href="#floor-07-02">Ｂ１Ｆ</a><a class="floor-index-link" href="#floor-07-03">Ｂ２Ｆ</a><a class="floor-index-link" href="#floor-07-04">Ｂ３Ｆ</a></div></div><div class="dungeon-index-row"><a class="dungeon-index-name" href="#dungeon-08">コートラスト要塞</a><div class="dungeon-floor-links"><a class="floor-index-link" href="#floor-08-01">１Ｆ　西側</a><a class="floor-index-link" href="#floor-08-02">１Ｆ　東側</a><a class="floor-index-link" href="#floor-08-03">２Ｆ</a><a class="floor-index-link" href="#floor-08-04">３Ｆ</a></div></div><div class="dungeon-index-row"><a class="dungeon-index-name" href="#dungeon-09">パルテネス</a><div class="dungeon-floor-links"><a class="floor-index-link" href="#floor-09-01">１Ｆ</a><a class="floor-index-link" href="#floor-09-02">２Ｆ</a><a class="floor-index-link" href="#floor-09-03">３Ｆ</a><a class="floor-index-link" href="#floor-09-04">４Ｆ</a></div></div><div class="dungeon-index-row"><a class="dungeon-index-name" href="#dungeon-10">ハダーリマス渓谷</a><div class="dungeon-floor-links"><a class="floor-index-link" href="#floor-10-01">北西</a><a class="floor-index-link" href="#floor-10-02">北東</a><a class="floor-index-link" href="#floor-10-03">南西</a><a class="floor-index-link" href="#floor-10-04">南東</a></div></div><div class="dungeon-index-row"><a class="dungeon-index-name" href="#dungeon-11">ニカレス火山</a><div class="dungeon-floor-links"><a class="floor-index-link" href="#floor-11-01">１Ｆ　南側</a><a class="floor-index-link" href="#floor-11-02">１Ｆ　北側</a><a class="floor-index-link" href="#floor-11-03">Ｂ１Ｆ</a><a class="floor-index-link" href="#floor-11-04">Ｂ２Ｆ</a></div></div><div class="dungeon-index-row"><a class="dungeon-index-name" href="#dungeon-12">竜の牙</a><div class="dungeon-floor-links"><a class="floor-index-link" href="#floor-12-01">１Ｆ</a><a class="floor-index-link" href="#floor-12-02">２Ｆ</a><a class="floor-index-link" href="#floor-12-03">３Ｆ</a><a class="floor-index-link" href="#floor-12-04">４Ｆ</a><a class="floor-index-link" href="#floor-12-05">５Ｆ</a><a class="floor-index-link" href="#floor-12-06">６Ｆ</a><a class="floor-index-link" href="#floor-12-07">７Ｆ</a><a class="floor-index-link" href="#floor-12-08">８Ｆ</a><a class="floor-index-link" href="#floor-12-09">９Ｆ</a></div></div><div class="dungeon-index-row"><a class="dungeon-index-name" href="#dungeon-13">怪鳥ワーグル</a><div class="dungeon-floor-links"><a class="floor-index-link" href="#floor-13-01">体内</a></div></div><div class="dungeon-index-row"><a class="dungeon-index-name" href="#dungeon-14">空遊艇ジェスベイラー</a><div class="dungeon-floor-links"><a class="floor-index-link" href="#floor-14-01">下層（逆・正）</a><a class="floor-index-link" href="#floor-14-02">中層（逆・正）</a><a class="floor-index-link" href="#floor-14-03">上層（逆・正）</a></div></div><div class="dungeon-index-row"><a class="dungeon-index-name" href="#dungeon-15">忘れられた地</a><div class="dungeon-floor-links"><a class="floor-index-link" href="#floor-15-01">１層</a><a class="floor-index-link" href="#floor-15-02">２層</a><a class="floor-index-link" href="#floor-15-03">３層</a><a class="floor-index-link" href="#floor-15-04">深層</a></div></div></nav>
 <section class="dungeon-section" id="dungeon-01">
 <h2 class="dungeon-heading">クレイディアの洞窟</h2>

@@ -1166,6 +1166,128 @@ html {
 }
 </style>
 
+
+<style id="mobile-navigation-no-overlap-2026-12-10">
+@media (max-width:650px) {
+  .top-nav {
+    display:grid !important;
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+    gap:8px !important;
+    width:100% !important;
+    max-width:100% !important;
+    box-sizing:border-box;
+  }
+  .top-nav a,
+  .top-nav a:nth-child(1),
+  .top-nav a:nth-child(2),
+  .top-nav a:nth-child(3) {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-sizing:border-box;
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    height:auto !important;
+    min-height:42px;
+    padding:5px 4px;
+    flex:initial !important;
+    text-align:center;
+    line-height:1.25;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+}
+</style>
+
+
+<style id="no-location-acquisition-no-overlap-2026-12-10">
+/* 入手先情報が長くても、カード高を内容に合わせて下方向へ伸ばす */
+.no-location-row {
+  height:auto !important;
+  min-height:58px !important;
+  max-height:none !important;
+  overflow:visible !important;
+  align-items:start !important;
+}
+.no-location-row .item-name {
+  min-width:0;
+  display:block;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  line-height:1.4;
+}
+.no-location-row .acquisition-method {
+  display:grid !important;
+  grid-template-columns:max-content minmax(0,1fr);
+  align-items:start !important;
+  column-gap:9px;
+  row-gap:4px;
+  min-width:0;
+  white-space:normal;
+  overflow:visible;
+  line-height:1.5;
+}
+.no-location-row .acquisition-badge {
+  grid-column:1;
+  align-self:start;
+}
+.no-location-row .acquisition-text {
+  display:block;
+  grid-column:2;
+  min-width:0;
+  white-space:normal;
+  overflow:visible;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  line-height:1.5;
+}
+@media(max-width:780px) {
+  .no-location-row {
+    height:auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+    grid-template-columns:24px minmax(0,1fr) !important;
+    grid-template-areas:"check item" "check method" !important;
+    grid-template-rows:auto auto !important;
+    gap:6px 8px !important;
+    padding:10px 12px !important;
+    align-items:start !important;
+    overflow:visible !important;
+  }
+  .no-location-row .check-cell {
+    grid-area:check;
+    align-self:start;
+    padding-top:2px;
+  }
+  .no-location-row .item-name {
+    grid-area:item;
+    grid-column:2;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .no-location-row .acquisition-method {
+    grid-area:method;
+    grid-column:2;
+    align-self:start;
+    padding:0;
+    font-size:13px;
+  }
+}
+@media(max-width:480px) {
+  .no-location-row {
+    grid-template-columns:22px minmax(0,1fr) !important;
+    grid-template-rows:auto auto !important;
+    gap:5px 7px !important;
+    padding:9px 9px !important;
+  }
+  .no-location-row .acquisition-method { font-size:13px; }
+  .no-location-row .acquisition-badge { font-size:11px; padding:3px 7px; }
+}
+</style>
+
 </head>
 <body>
 <main id="top">
@@ -1174,7 +1296,7 @@ html {
   <a href="item-book-2.html">アイテム図鑑２</a>
   <a href="treasure-locations.html">ダンジョン・フロア別宝箱</a>
 </nav>
-<header class="title-row"><h1>アイテム図鑑１</h1><p class="subtitle">通常アイテムの収集管理</p></header>
+<header class="title-row"><h1>アイテム図鑑１</h1></header>
 <details class="panel rules-panel">
   <summary><span>宝箱ランク抽選確率・抽選ルール</span><span class="rules-hint">クリックして詳細を見る</span></summary>
   <div class="rules-content">
@@ -1241,7 +1363,7 @@ try { acquired = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; } 
 let filter = 'todo';
 let sourceFilter = 'all';
 let cycle = 0;
-const openCategories = new Set(CATEGORY_ORDER);
+const openCategories = new Set(CATEGORY_ORDER); // 初期表示では全カテゴリを開く
 const expandedLocations = new Set();
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1473,7 +1595,7 @@ function renderItem(item) {
   const detailContent = otherLocs.length
     ? `<div class="detail-continuations">${otherLocs.map(renderLocationDetail).join('')}</div>`
     : '';
-  const detailButton = `<button type="button" class="detail-toggle" data-detail="${item.id}" aria-expanded="${expanded}" ${canExpand ? '' : 'disabled'}>${expanded ? '▲ 閉じる' : (canExpand ? '▼ 詳細' : '詳細なし')}</button>`;
+  const detailButton = `<button type="button" class="detail-toggle" data-detail="${item.id}" aria-expanded="${expanded}" ${canExpand ? '' : 'disabled'}>${expanded ? '▲ 他の入手先' : (canExpand ? '▼ 他の入手先' : '他の入手先なし')}</button>`;
 
   return `<article class="item-card ${isDone ? 'done' : ''} ${expanded ? 'expanded' : ''}">
     <div class="item-row">
@@ -1509,7 +1631,7 @@ function render() {
         <span class="category-meta">表示 ${group.length}件</span>
       </button>
       <div class="category-body">
-        <div class="list-head" aria-hidden="true"><span></span><span>アイテム</span><span>ダンジョン・フロア</span><span>宝箱枠</span><span>確率</span><span>詳細</span></div>
+        <div class="list-head" aria-hidden="true"><span></span><span>アイテム</span><span>ダンジョン・フロア</span><span>宝箱枠</span><span>確率</span><span>他の入手先</span></div>
         ${content}
       </div>
     </section>`;

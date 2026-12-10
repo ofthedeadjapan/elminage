@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>アイテム図鑑２｜入手管理</title>
+<title>アイテム図鑑２</title>
 <style>
 :root {
   color-scheme: dark;
@@ -770,6 +770,68 @@ html {
 }
 </style>
 
+
+<style id="mobile-navigation-no-overlap-2026-12-10">
+@media (max-width:650px) {
+  .top-nav {
+    display:grid !important;
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+    gap:8px !important;
+    width:100% !important;
+    max-width:100% !important;
+    box-sizing:border-box;
+  }
+  .top-nav a,
+  .top-nav a:nth-child(1),
+  .top-nav a:nth-child(2),
+  .top-nav a:nth-child(3) {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-sizing:border-box;
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    height:auto !important;
+    min-height:42px;
+    padding:5px 4px;
+    flex:initial !important;
+    text-align:center;
+    line-height:1.25;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+}
+</style>
+
+
+<style id="other-acquisition-button-fit-2026-12-10">
+/* 「▼ 他の入手先」「▲ 他の入手先」は同じ幅で表示する */
+.detail-toggle {
+  box-sizing:border-box;
+  min-width:104px !important;
+  width:104px;
+  padding-left:5px;
+  padding-right:5px;
+  white-space:nowrap;
+  text-align:center;
+}
+.category {
+  --aligned-columns:28px minmax(175px,.85fr) minmax(180px,.9fr) minmax(255px,1.2fr) minmax(100px,.48fr) 104px;
+}
+@media(max-width:1050px) and (min-width:781px) {
+  .category {
+    --aligned-columns:26px minmax(145px,.82fr) minmax(150px,.9fr) minmax(210px,1.2fr) minmax(82px,.45fr) 104px;
+  }
+}
+@media(max-width:780px) {
+  .category { --aligned-columns:24px minmax(0,1fr) 104px; }
+}
+@media(max-width:480px) {
+  .category { --aligned-columns:22px minmax(0,1fr) 104px; }
+}
+</style>
+
 </head>
 <body>
 <main id="top">
@@ -778,7 +840,7 @@ html {
   <a class="active" aria-current="page" href="item-book-2.html">アイテム図鑑２</a>
   <a href="treasure-locations.html">ダンジョン・フロア別宝箱</a>
 </nav>
-  <header class="title-row"><h1>アイテム図鑑２</h1><p class="subtitle">敵から入手できる敵専用アイテムの収集管理</p></header>
+  <header class="title-row"><h1>アイテム図鑑２</h1></header>
   <section class="panel display-options-panel enemy-display-options-panel" aria-label="表示対象の切り替え">
     <div class="display-control-row display-target-row">
       <div class="panel-title">表示対象</div>
@@ -813,7 +875,7 @@ let acquired = {};
 try { acquired = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {}; } catch (_) { acquired = {}; }
 let filter = "todo";
 const expanded = new Set();
-const openCategories = new Set(CATEGORY_ORDER);
+const openCategories = new Set(CATEGORY_ORDER); // 初期表示では全カテゴリを開く
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[c]));
 const pct = value => Number(value).toFixed(2).replace(/\.?0+$/, "") + "%";
@@ -1011,7 +1073,7 @@ function renderItem(item) {
       <div class="monster-name" title="${esc(best ? best.monster + '（' + (best.species || '種族不明') + '）' : (item.monsters.length ? item.monsters[0].name : ''))}"><span class="mobile-label">盗める敵</span>${mainMonster}</div>
       <div class="place-cell" title="${esc(best ? (best.displayPlace || getGamePlace(best.place)) + '（' + best.area + '／解析名：' + best.place + '）' : '場所情報なし')}"><span class="mobile-label">ダンジョン・フロア</span>${mainDungeon}</div>
       <div class="rate-cell"><span class="mobile-label">出現率</span><strong>${mainRate}</strong></div>
-      <div class="detail-cell"><button type="button" class="detail-toggle" data-detail="${item.id}" aria-expanded="${expandedNow}" ${canExpand ? '' : 'disabled'}>${expandedNow ? '▲ 閉じる' : (canExpand ? '▼ 詳細' : '詳細なし')}</button></div>
+      <div class="detail-cell"><button type="button" class="detail-toggle" data-detail="${item.id}" aria-expanded="${expandedNow}" ${canExpand ? '' : 'disabled'}>${expandedNow ? '▲ 他の入手先' : (canExpand ? '▼ 他の入手先' : '他の入手先なし')}</button></div>
     </div>
     <div class="details">${detailContent}</div>
   </article>`;
@@ -1038,7 +1100,7 @@ function render() {
         <span class="category-meta">表示 ${group.length}件</span>
       </button>
       <div class="category-body">
-        <div class="list-head" aria-hidden="true"><span></span><span>アイテム</span><span>盗める敵</span><span>ダンジョン・フロア</span><span>出現率</span><span>詳細</span></div>
+        <div class="list-head" aria-hidden="true"><span></span><span>アイテム</span><span>盗める敵</span><span>ダンジョン・フロア</span><span>出現率</span><span>他の入手先</span></div>
         ${content}
       </div>
     </section>`;
